@@ -40,14 +40,6 @@ To create a production build, run:
 ng build
 ```
 
-## Test
-
-To run the unit test suite:
-
-```bash
-ng test
-```
-
 ## Design Notes
 
 Project decisions, implementation notes, and UI/architecture rationale are documented in [DESIGN_NOTES.md](DESIGN_NOTES.md).
