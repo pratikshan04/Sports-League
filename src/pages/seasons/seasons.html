@@ -1,0 +1,23 @@
+<div class="seasons-wrapper">
+    <div class="season-header-wrapper">
+        <button type="button" mat-icon-button color="primary" (click)="goBack()" aria-label="Back to leagues">
+            <span aria-hidden="true">←</span>
+        </button>
+        <h1 class="season-header">
+            Latest Season Badge
+        </h1>
+        <div class="spacer"></div>
+    </div>
+
+    <div class="selected-season" *ngIf="selectedSeason; else noSeasons">
+        <h2>{{ selectedSeason.strSeason }}</h2>
+        <img [src]="selectedSeason?.strBadge || defaultBadgeImage" [alt]="selectedSeason?.strSeason || 'Season badge'" (error)="handleImageError($event)" />
+    </div>
+
+    <ng-template #noSeasons>
+        <div class="no-results">
+            <p *ngIf="loading">Loading seasons...</p>
+            <p *ngIf="!loading">No season badge available.</p>
+        </div>
+    </ng-template>
+</div>

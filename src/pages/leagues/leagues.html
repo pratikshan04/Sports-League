@@ -1,0 +1,40 @@
+<div class="league-wrapper">
+    <h1 class="league-header">Sports Leagues</h1>
+
+    <div class="search-bar">
+        <mat-form-field class="search-field">
+            <mat-label>Search leagues</mat-label>
+            <input matInput [(ngModel)]="searchKeyword" placeholder="Search by league" />
+        </mat-form-field>
+
+        <mat-form-field class="search-field">
+            <mat-label>Filter by sport</mat-label>
+            <mat-select [(ngModel)]="selectedLeague">
+                <mat-option value="">All sports</mat-option>
+                <mat-option *ngFor="let sport of getSportOptions()" [value]="sport">
+                    {{ sport }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <div class="league-cards" *ngIf="leagues.length && getFilteredLeagues().length; else noResults">
+        <mat-card *ngFor="let league of getFilteredLeagues()" class="league-card" (click)="openSeasons(league.idLeague)">
+            <mat-card-header>
+                <mat-card-title>#{{league.idLeague}}</mat-card-title>
+                <mat-card-subtitle>{{league.strLeague}}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+                <p>{{league.strSport}}</p>
+                <p *ngIf="league.strLeagueAlternate; else noAlternateName">{{league.strLeagueAlternate}}</p>
+                <ng-template #noAlternateName>
+                    <p class="no-results">No alternate name available.</p>
+                </ng-template>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <ng-template #noResults>
+        <p class="no-results">{{ leagues.length ? 'No leagues match your search.' : 'No leagues available.' }}</p>
+    </ng-template>
+</div>
