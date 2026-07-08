@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { API_URLS, DEFAULT_BADGE_IMAGE } from '../../app/core/constants/api.constants';
+import { API_URLS } from '../../app/core/constants/api.constants';
 import { HttpService } from '../../services/http-service';
 import { LoadStore } from '../../services/load-store';
 import { MatButtonModule } from '@angular/material/button';
