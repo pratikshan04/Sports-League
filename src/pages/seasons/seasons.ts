@@ -20,7 +20,7 @@ export class Seasons implements OnInit {
     seasons: any[] = [];
     selectedSeason: any = null;
     loading = false;
-    defaultBadgeImage = DEFAULT_BADGE_IMAGE;
+    defaultBadgeImage = '/default-image.jpg';
 
     constructor(
         private httpService: HttpService,
