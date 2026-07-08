@@ -47,3 +47,12 @@ Project decisions, implementation notes, and UI/architecture rationale are docum
 ## Additional Resources
 
 For more information on Angular CLI usage, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli).
+
+## Screenshots
+
+![alt text](image.png)
+
+![alt text](image-2.png)
+
+![alt text](image-1.png)
+
